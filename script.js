@@ -7,105 +7,6 @@
 const BASE_PEOPLE = 4;
 const BASE_PREP = 15; // minutes
 const BASE_COOK = 60; // minutes
-
-// ---- Ingredients array of objects ----
-// Each ingredient has: name, emoji, baseQty, unit, priceDZD, group
-// group "left"  → Meat & Vegetables card
-// group "right" → Canned Goods & Spices card
-const ingredients = [
-  // --- Left card: Meat & Vegetables ---
-  {
-    name: "Ground beef",
-    emoji: "🥩",
-    baseQty: 500,
-    unit: "g",
-    priceDZD: 2500,
-    group: "left",
-  },
-  {
-    name: "Onion",
-    emoji: "🧅",
-    baseQty: 1,
-    unit: "large",
-    priceDZD: 80,
-    group: "left",
-  },
-  {
-    name: "Garlic",
-    emoji: "🧄",
-    baseQty: 4,
-    unit: "cloves",
-    priceDZD: 60,
-    group: "left",
-  },
-  {
-    name: "Green bell pepper",
-    emoji: "🫑",
-    baseQty: 1,
-    unit: "medium",
-    priceDZD: 100,
-    group: "left",
-  },
-  {
-    name: "Spaghetti",
-    emoji: "🍝",
-    baseQty: 400,
-    unit: "g",
-    priceDZD: 200,
-    group: "left",
-  },
-
-  // --- Right card: Canned Goods & Spices ---
-  {
-    name: "Canned diced tomatoes",
-    emoji: "🥫",
-    baseQty: 1,
-    unit: "can (400g)",
-    priceDZD: 250,
-    group: "right",
-  },
-  {
-    name: "Tomato sauce",
-    emoji: "🥫",
-    baseQty: 1,
-    unit: "can (450g)",
-    priceDZD: 220,
-    group: "right",
-  },
-  {
-    name: "Tomato paste",
-    emoji: "🥫",
-    baseQty: 2,
-    unit: "tbsp",
-    priceDZD: 50,
-    group: "right",
-  },
-  {
-    name: "Dried oregano",
-    emoji: "🌿",
-    baseQty: 2,
-    unit: "tsp",
-    priceDZD: 30,
-    group: "right",
-  },
-  {
-    name: "Dried basil",
-    emoji: "🌿",
-    baseQty: 2,
-    unit: "tsp",
-    priceDZD: 30,
-    group: "right",
-  },
-  {
-    name: "Salt & black pepper",
-    emoji: "🧂",
-    baseQty: 1,
-    unit: "to taste",
-    priceDZD: 10,
-    group: "right",
-  },
-];
-
 // Calculate the base total price (for 4 people)
 var baseTotalPrice = 0;
 for (var i = 0; i < ingredients.length; i++) {
@@ -149,56 +50,33 @@ function updateRecipe() {
 
 // ---- Render ingredient lists ----
 function renderIngredients(scale) {
-  var listLeft = document.getElementById("list-left");
-  var listRight = document.getElementById("list-right");
+  function set(idQty, idPrice, baseQty, unit, basePrice) {
+    var qty = baseQty * scale;
+    var price = Math.round(basePrice * scale);
 
-  // Clear old content
-  listLeft.innerHTML = "";
-  listRight.innerHTML = "";
-
-  // Loop through all ingredients and build list items
-  for (var i = 0; i < ingredients.length; i++) {
-    var item = ingredients[i];
-
-    // Calculate new quantity and price using the scale formula
-    var newQty = item.baseQty * scale;
-    var newPrice = Math.round(item.priceDZD * scale);
-
-    // Format quantity: show integer if whole number, else 1 decimal
-    var qtyDisplay;
-    if (newQty % 1 === 0) {
-      qtyDisplay = newQty + " " + item.unit;
+    if (qty % 1 === 0) {
+      qty = qty + " " + unit;
     } else {
-      qtyDisplay = newQty.toFixed(1) + " " + item.unit;
+      qty = qty.toFixed(1) + " " + unit;
     }
 
-    // Build the list item HTML
-    var li = document.createElement("li");
-    li.innerHTML =
-      '<span class="ingr-name">' +
-      "<span>" +
-      item.emoji +
-      "</span>" +
-      "<span>" +
-      item.name +
-      "</span>" +
-      "</span>" +
-      '<span class="ingr-right">' +
-      '<span class="ingr-qty">' +
-      qtyDisplay +
-      "</span>" +
-      '<span class="ingr-price">' +
-      formatPrice(newPrice) +
-      " DZD</span>" +
-      "</span>";
-
-    // Add to the correct card
-    if (item.group === "left") {
-      listLeft.appendChild(li);
-    } else {
-      listRight.appendChild(li);
-    }
+    document.getElementById(idQty).textContent = qty;
+    document.getElementById(idPrice).textContent =
+      "  " + formatPrice(price) + " DZD";
   }
+
+  set("beef-qty", "beef-price", 500, "g", 2500);
+  set("onion-qty", "onion-price", 1, "large", 80);
+  set("garlic-qty", "garlic-price", 4, "cloves", 60);
+  set("pepper-qty", "pepper-price", 1, "medium", 100);
+  set("spaghetti-qty", "spaghetti-price", 400, "g", 200);
+
+  set("tomatoes-qty", "tomatoes-price", 1, "can (400g)", 250);
+  set("sauce-qty", "sauce-price", 1, "can (450g)", 220);
+  set("paste-qty", "paste-price", 2, "tbsp", 50);
+  set("oregano-qty", "oregano-price", 2, "tsp", 30);
+  set("basil-qty", "basil-price", 2, "tsp", 30);
+  set("salt-qty", "salt-price", 1, "to taste", 10);
 }
 
 // ---- Format number with comma separator (e.g. 7200 → "7,200") ----
