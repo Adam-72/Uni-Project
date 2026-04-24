@@ -1,0 +1,413 @@
+/* =============================================
+   RECIPE WEBSITE – style.css
+   Student project – Web Development
+   ============================================= */
+
+/* ---------- CSS Variables (Light Theme) ---------- */
+:root {
+  --bg-color: #f2e9e4;
+  --card-bg: #f2e8da;
+  --text-color: #222222;
+  --text-muted: #666666;
+  --accent: #640d14;
+  --accent-light: #e74c3c;
+  --border-color: #000000;
+  --nav-bg: rgba(0, 0, 0, 0.55);
+  --footer-bg: #333333;
+  --footer-text: #eeeeee;
+  --input-bg: #e6ccb2;
+  --price-color: #640d14;
+}
+
+/* ---------- Dark Theme Variables ---------- */
+body.dark-theme {
+  --bg-color: #1a1a1a;
+  --card-bg: #2a2a2a;
+  --text-color: #eeeeee;
+  --text-muted: #aaaaaa;
+  --accent: #e74c3c;
+  --accent-light: #ff6b6b;
+  --border-color: #444444;
+  --nav-bg: rgba(0, 0, 0, 0.8);
+  --footer-bg: #111111;
+  --footer-text: #cccccc;
+  --input-bg: #3a3a3a;
+  --price-color: #ff6b6b;
+}
+
+/* ---------- Reset & Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+/* ---------- Fixed Header Image ---------- */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 220px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+#header-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ---------- Navigation Bar ---------- */
+#navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(4px);
+}
+
+#nav-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+#nav-links a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Theme toggle button */
+#theme-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+#theme-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Student Names ---------- */
+#student-names {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+}
+
+#student-names span {
+  background: rgba(43, 43, 43, 0.787);
+  color: #eae0d5;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- Main Content ---------- */
+/* Push content below the fixed header */
+main {
+  padding-top: 240px;
+  padding-bottom: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+/* ---------- Title Card ---------- */
+#recipe-title {
+  font-size: 1.8rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+#stars {
+  color: #f39c12;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  letter-spacing: 3px;
+}
+
+#recipe-desc {
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+/* ---------- Time & Price Card ---------- */
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#people-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+
+#people-row label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+#people-input {
+  width: 64px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+/* Remove spinner arrows on number input */
+#people-input::-webkit-inner-spin-button,
+#people-input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+#time-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+#time-row ul {
+  list-style: circle;
+  padding-left: 20px;
+  gap: 18px;
+}
+
+#total-price-display {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--price-color);
+  margin-top: 4px;
+}
+
+/* ---------- Section Titles ---------- */
+.section-title {
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+  color: var(--text-color);
+  padding-left: 4px;
+}
+
+/* ---------- Ingredients Grid ---------- */
+#ingredients-grid {
+  display: flex;
+  gap: 20px;
+}
+
+.ingr-card {
+  flex: 1;
+  min-width: 0;
+}
+
+.ingr-card h3 {
+  font-size: 1rem;
+  margin-bottom: 14px;
+  color: var(--accent);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+/* Ingredient list items */
+.ingr-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.ingr-card ul li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.92rem;
+  gap: 8px;
+}
+
+.ingr-card ul li:last-child {
+  border-bottom: none;
+}
+
+/* Emoji + name on the left */
+.ingr-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+}
+
+/* Quantity and price on the right */
+.ingr-right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ingr-qty {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  display: block;
+}
+
+.ingr-price {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Directions Card ---------- */
+#steps-list {
+  padding-left: 22px;
+}
+
+#steps-list li {
+  margin-bottom: 14px;
+  line-height: 1.65;
+  font-size: 0.96rem;
+  color: var(--text-color);
+}
+
+#steps-list li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+#footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  text-align: center;
+  padding: 22px 20px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  transition: background-color 0.3s;
+}
+
+#footer strong {
+  color: #ffffff;
+}
+
+/* ============================================
+   RESPONSIVE LAYOUT
+   ============================================ */
+
+/* Mobile: width <= 700px — stack cards vertically */
+@media (max-width: 700px) {
+  #header {
+    height: 200px;
+  }
+
+  #navbar {
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+
+  #nav-links {
+    gap: 8px;
+    justify-content: center;
+  }
+
+  #nav-links a {
+    font-size: 0.82rem;
+    padding: 5px 8px;
+  }
+
+  #student-names {
+    gap: 8px;
+    bottom: 8px;
+  }
+
+  #student-names span {
+    font-size: 0.78rem;
+    padding: 3px 9px;
+  }
+
+  main {
+    padding-top: 215px;
+  }
+
+  /* Stack the two ingredient cards vertically */
+  #ingredients-grid {
+    flex-direction: column;
+  }
+
+  #recipe-title {
+    font-size: 1.4rem;
+  }
+
+  #time-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

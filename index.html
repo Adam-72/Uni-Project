@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spaghetti Bolognese – Recipe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========== FIXED HEADER IMAGE ========== -->
+    <header id="header">
+      <img
+        src="https://supervalu.ie/thumbnail/1440x480/var/files/real-food/recipes/Uploaded-2020/spaghetti-bolognese-recipe.jpg"
+        id="header-img"
+      />
+      <!-- ========== NAVIGATION ========== -->
+      <nav id="navbar">
+        <div id="nav-links">
+          <a href="#home">🏠 Home</a>
+          <a href="#ingredients">🥗 Ingredients</a>
+          <a href="#directions">📋 Directions</a>
+        </div>
+        <!-- Theme toggle button -->
+        <button id="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+      </nav>
+
+      <!-- ========== STUDENT NAMES ========== -->
+      <div id="student-names">
+        <span> Adam </span>
+        <span> Fatma</span>
+        <span> Yousef</span>
+      </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main id="home">
+      <!-- ========== TITLE CARD ========== -->
+      <div class="card" id="title-card">
+        <div id="title-left">
+          <h1 id="recipe-title">🍝 Spaghetti Bolognese</h1>
+          <div id="stars">★★★★</div>
+          <p id="recipe-desc">
+            A classic Italian meat sauce slow-cooked with ground beef, tomatoes,
+            and aromatic spices — served over al-dente spaghetti. Student
+            collaborative recipe project.
+          </p>
+        </div>
+      </div>
+
+      <!-- ========== TIME & PRICE CARD ========== -->
+      <div class="card" id="time-price-card">
+        <h2 class="card-title">⏱ Time and Price</h2>
+
+        <div id="people-row">
+          <label for="people-input"> Family Members</label>
+          <input
+            type="number"
+            id="people-input"
+            value="4"
+            min="1"
+            max="50"
+            oninput="updateRecipe()"
+          />
+        </div>
+
+        <div id="time-row">
+          <ul>
+            <li>Prep Time: <span id="prep-time">15 min</span></li>
+            <li>Cook Time: <span id="cook-time">60 min</span></li>
+            <li>Total Time: <span id="total-time">75 min</span></li>
+          </ul>
+        </div>
+
+        <div id="total-price-display">
+          Total Price : <span id="total-price">7,200DZD</span>
+        </div>
+      </div>
+
+      <!-- ========== INGREDIENTS SECTION ========== -->
+      <section id="ingredients">
+        <h2 class="section-title">🥗 Ingredients</h2>
+
+        <div id="ingredients-grid">
+          <!-- LEFT CARD: Meat & Vegetables -->
+          <div class="card ingr-card" id="card-left">
+            <h3>Meat and Vegetables</h3>
+            <ul id="list-left"></ul>
+          </div>
+
+          <!-- RIGHT CARD: Canned Goods & Spices -->
+          <div class="card ingr-card" id="card-right">
+            <h3>Canned Goods and Spices</h3>
+            <ul id="list-right"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== DIRECTIONS SECTION ========== -->
+      <section id="directions">
+        <h2 class="section-title">📋 Directions</h2>
+
+        <div class="card" id="directions-card">
+          <ol id="steps-list">
+            <li>
+              In a large pan over medium heat, brown the ground beef until fully
+              cooked. Drain any excess fat.
+            </li>
+            <li>
+              Add the chopped onion, minced garlic and diced green bell pepper.
+              Cook for 5 minutes until softened.
+            </li>
+            <li>
+              Pour in the canned diced tomatoes, tomato sauce and tomato paste.
+              Stir everything together well.
+            </li>
+            <li>
+              Season with dried oregano, dried basil, salt and black pepper. Mix
+              thoroughly.
+            </li>
+            <li>
+              Reduce heat to low, cover and let the sauce simmer for at least 45
+              minutes, stirring occasionally.
+            </li>
+            <li>
+              While the sauce simmers, cook the spaghetti in salted boiling
+              water according to package instructions. Drain and set aside.
+            </li>
+            <li>
+              Serve the meat sauce generously over the cooked spaghetti. Top
+              with grated parmesan if desired. Bon appétit!
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer">
+      <p>
+        Total Price for <span id="footer-people">4</span> people:
+        <strong id="footer-price">7,200 DZD</strong>
+      </p>
+      <p>Bon appétit! — Project by <strong>Adam, Yousrf and Fatma</strong></p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
